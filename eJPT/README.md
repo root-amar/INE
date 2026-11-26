@@ -14,8 +14,8 @@
 
 [![Learning Path](https://img.shields.io/badge/Learning%20Path-Penetration%20Testing%20Student%20(PTS)-0078D4?style=for-the-badge&logo=target&logoColor=white)](https://ine.com/)
 [![Certification](https://img.shields.io/badge/Certification-eJPT%20v2-orange?style=for-the-badge&logo=hackthebox&logoColor=white)](https://elearnsecurity.com/)
-[![Labs Status](https://img.shields.io/badge/Completed-14%20Labs%20(100%25)-success?style=for-the-badge&logo=checkmarx&logoColor=white)](./README.md)
-[![Flag Score](https://img.shields.io/badge/Flags%20Captured-60%20%2F%2060-brightgreen?style=for-the-badge&logo=adblock&logoColor=white)](./README.md)
+[![Labs Status](https://img.shields.io/badge/Completed-15%20Labs%20(100%25)-success?style=for-the-badge&logo=checkmarx&logoColor=white)](./README.md)
+[![Flag Score](https://img.shields.io/badge/Flags%20Captured-64%20%2F%2064-brightgreen?style=for-the-badge&logo=adblock&logoColor=white)](./README.md)
 [![Standards](https://img.shields.io/badge/Standards-MITRE%20ATT%26CK%20%7C%20CVSS%20v3.1-red?style=for-the-badge&logo=shield&logoColor=white)](https://attack.mitre.org/)
 
 </div>
@@ -31,8 +31,8 @@
 | **Target Certification** | **eJPT** (Junior Penetration Tester Certification) |
 | **Active Sections** | **Section 2: Assessment Methodologies**, **Section 4: Host & Network Penetration Testing**, **Section 5: Web Application Penetration Testing** |
 | **Active Courses** | **Information Gathering**, **Vulnerability Assessment**, **System/Host Based Attacks**, **Network Based Attacks**, **Exploitation**, **The Metasploit Framework**, **Post-Exploitation**, **Introduction to Web & HTTP** |
-| **Skill Checks Completed** | **14 Labs** (100% flag capture rate) |
-| **Total Flags Captured** | **60 / 60** (5 in AM Lab 1, 4 in AM Lab 2, 4 in AM Lab 3, 4 in AM Lab 4, 4 in HN Lab 1, 4 in HN Lab 2, 4 in HN Lab 3, 4 in HN Lab 4, 4 in HN Lab 5, 6 in HN Lab 6, 5 in HN Lab 7, 4 in HN Lab 8, 4 in HN Lab 9, 4 in WA Lab 1) |
+| **Skill Checks Completed** | **15 Labs** (100% flag capture rate) |
+| **Total Flags Captured** | **64 / 64** (5 in AM Lab 1, 4 in AM Lab 2, 4 in AM Lab 3, 4 in AM Lab 4, 4 in HN Lab 1, 4 in HN Lab 2, 4 in HN Lab 3, 4 in HN Lab 4, 4 in HN Lab 5, 6 in HN Lab 6, 5 in HN Lab 7, 4 in HN Lab 8, 4 in HN Lab 9, 4 in HN Lab 10, 4 in WA Lab 1) |
 | **Documentation Standards** | **MITRE ATT&CK® Enterprise** mapping, **CVSS v3.1** risk scoring, reproducible commands |
 
 <br>
@@ -57,6 +57,7 @@
 | 2026-11-18 | Host & Network Penetration Testing: Post-Exploitation | Skill Check Lab 1 (CTF 1) | Easy / Medium | 5 / 5 | libssh Authentication Bypass (CVE-2018-10933), Linux local host enumeration (`/etc/passwd`, `/etc/group`, `/etc/cron.d`), world-writable `/etc/shadow` privilege escalation, OpenSSL custom password hash injection, root account compromise | [Walkthrough](./Host%20&%20Network%20Penetration%20Testing/Post-Exploitation%20CTF%201/README.md) |
 | 2026-11-18 | Host & Network Penetration Testing: Post-Exploitation | Skill Check Lab 2 (CTF 2) | Easy / Medium | 4 / 4 | Windows OpenSSH Hydra password attack (`alice:princess1`), SAM registry / hashdump extraction, John the Ripper NTLM cracking (`david:orange`), SeImpersonatePrivilege exploitation via PrintSpoofer64, NT AUTHORITY\SYSTEM elevation | [Walkthrough](./Host%20&%20Network%20Penetration%20Testing/Post-Exploitation%20CTF%202/README.md) |
 | 2026-11-19 | Host & Network Penetration Testing: Exploitation | Skill Check Lab 2 (CTF 2) | Easy / Medium | 4 / 4 | SMB dictionary attack (`tom`), NTLM hash dump harvesting & pass-the-hash (`nancy`), credential reuse on Microsoft FTP (`david:omnitrix_9901`), IIS webroot mapping, msfvenom ASPX webshell delivery, 64-bit Meterpreter reverse shell, C:\flag4.txt root compromise | [Walkthrough](./Host%20&%20Network%20Penetration%20Testing/Exploitation%20CTF%202/README.md) |
+| 2026-11-26 | Host & Network Penetration Testing: Exploitation | Skill Check Lab 3 (CTF 3) | Easy / Medium | 4 / 4 | ProFTPD 1.3.5 `mod_copy` RCE (`CVE-2015-3306`), loopback TCP daemon `127.0.0.1:8888` (`letmein`), anonymous writable SMB `site-uploads` PHP webshell RCE, Python3 reverse shell (`www-data`), SUID `/usr/bin/find` root escalation | [Walkthrough](./Host%20&%20Network%20Penetration%20Testing/Exploitation%20CTF%203/README.md) |
 
 <br>
 
@@ -127,6 +128,12 @@
 - **Key Techniques:** Nmap service discovery identifying Windows Server 2012 R2 running Microsoft FTP Service (21/tcp), IIS 8.5 (80/tcp), and SMB (445/tcp), online SMB dictionary attack using Metasploit `auxiliary/scanner/smb/smb_login` with `unix_passwords.txt` cracking user `tom`, extracting Flag 1 and unencrypted NTLM hash dump `leaked-hashes.txt` from the `HRDocuments` share, spraying hashes against user `nancy` to uncover valid NTLM credentials (`aad3b435b51404eeaad3b435b51404ee:b3ddea4b4b957f3e037af75cfe5317ad`), connecting to `ITResources` via `smbclient` with `--pw-nt-hash` to recover Flag 2 and a plaintext credential hint (`david:omnitrix_9901`), authenticating to Microsoft FTP Service to discover FTP root mapped directly to IIS webroot (`C:\inetpub\wwwroot`), downloading Flag 3, generating 64-bit Windows Meterpreter reverse TCP ASPX payload (`msfvenom`), staging `payload.aspx` via FTP, triggering execution with `curl`, catching reverse shell via `multi/handler`, and recovering `C:\flag4.txt`.
 - **Flags Captured:** 4 of 4 (`FLAG1` to `FLAG4` MD5 hashes).
 - **Full Write-up:** [Read Walkthrough](./Host%20&%20Network%20Penetration%20Testing/Exploitation%20CTF%202/README.md)
+
+#### Skill Check Lab 3 (CTF 3): ProFTPD `mod_copy` RCE, Anonymous Samba Webshell & SUID `/usr/bin/find` Root PrivEsc
+- **Scope:** `target1.ine.local` (`192.115.255.3` / `192.56.253.3`), `target2.ine.local` (`192.56.253.4`)
+- **Key Techniques:** Full TCP scanning identifying ProFTPD 1.3.5 (`21/tcp`) and Apache HTTP 2.4.41 (`80/tcp`) on Target 1, exploiting ProFTPD `mod_copy` RCE (`CVE-2015-3306`) via Metasploit (`exploit/unix/ftp/proftpd_modcopy_exec`) to drop and trigger PHP payload in `/var/www/html`, extracting Flag 1 and secret passphrase `letmein` from `/flag1.txt`, querying loopback TCP service `127.0.0.1:8888` via Netcat to recover Flag 2, enumerating Target 2 Samba `smbd 4.6.2` exposing writable anonymous share `site-uploads` mapped to Apache webroot, uploading `shell.php` (`<?php system($_GET['cmd']); ?>`), invoking Python3 PTY reverse shell (`www-data`), extracting `/flag3.txt`, enumerating SUID binaries (`find / -perm -4000`), escalating to `root` via `/usr/bin/find` (`find . -exec /bin/sh -p \; -quit`), and capturing `/root/flag4.txt`.
+- **Flags Captured:** 4 of 4 (`FLAG1` to `FLAG4` MD5 hashes).
+- **Full Write-up:** [Read Walkthrough](./Host%20&%20Network%20Penetration%20Testing/Exploitation%20CTF%203/README.md)
 
 <br>
 
@@ -220,6 +227,7 @@ Official curriculum tracking directly aligned with the INE training portal:
 - [x] **Host & Network Penetration Testing: Exploitation** *(20h 49m | Alexis Ahmed)*
   - [x] **Skill Check Lab 1** *(4/4 Flags Captured)*
   - [x] **Skill Check Lab 2** *(4/4 Flags Captured)*
+  - [x] **Skill Check Lab 3** *(4/4 Flags Captured)*
 - [x] **Host & Network Penetration Testing: Post-Exploitation** *(26h 33m | Alexis Ahmed)*
   - [x] **Skill Check Lab 1** *(5/5 Flags Captured)*
   - [x] **Skill Check Lab 2** *(4/4 Flags Captured)*
